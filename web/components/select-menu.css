@@ -1,0 +1,20 @@
+/* Shared single-select control. See AGENTS.md for usage and behavior. */
+.select-field { display: grid; gap: 6px; min-width: 0; }
+.select-trigger { position: relative; width: 100%; min-width: 0; min-height: 36px; border: 0; border-radius: 7px; background: var(--fills-opaque-quaternary); color: var(--labels-primary); padding: 8px 40px 8px 12px; text-align: left; font-size: 12px; }
+.select-trigger:focus { outline: none; }
+.select-trigger:hover:enabled, .select-trigger:focus-visible, .select-trigger[aria-expanded=true] { background: var(--fills-opaque-secondary); }
+.select-trigger.compact { justify-self: end; width: fit-content; max-width: min(100%, 200px); padding: 8px 40px 8px 10px; text-align: right; font-size: 16px; font-weight: 500; background: transparent; }
+.select-trigger.compact:focus-visible { background: var(--fills-opaque-quaternary); }
+.select-value { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select-arrows { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 23px; height: 23px; border-radius: 50%; background: var(--fills-opaque-secondary); pointer-events: none; }
+.compact .select-arrows { right: 6px; }
+.select-arrows::before, .select-arrows::after { content: ""; position: absolute; left: 8px; width: 7px; height: 7px; border: solid var(--labels-primary); border-width: 2px 2px 0 0; }
+.select-arrows::before { top: 5px; transform: rotate(-45deg); }
+.select-arrows::after { bottom: 5px; transform: rotate(135deg); }
+.select-menu { position: fixed; z-index: 10; max-width: calc(100vw - 16px); overflow-y: auto; overscroll-behavior: contain; padding: 6px; background: rgba(235, 235, 235, .94); color: var(--labels-primary); border: 1px solid rgba(255, 255, 255, .9); border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, .18), 0 0 0 1px rgba(0, 0, 0, .13); backdrop-filter: blur(18px); }
+.select-menu [role=option] { position: relative; min-height: 34px; border-radius: 8px; padding: 6px 12px; font-size: 16px; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; cursor: pointer; user-select: none; }
+.select-menu [role=option].active { background: var(--fills-opaque-secondary); }
+.select-menu [aria-disabled=true] { opacity: .45; cursor: default; }
+.select-menu.selection-mark [role=option] { padding-left: 34px; }
+.select-menu.selection-mark [aria-selected=true]::before { content: ""; position: absolute; left: 14px; top: 17px; width: 6px; height: 12px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-50%) rotate(40deg); }
+[data-theme="dark"] .select-menu { background: rgba(47, 47, 49, .96); border-color: rgba(255, 255, 255, .14); box-shadow: 0 10px 30px rgba(0, 0, 0, .4), 0 0 0 1px rgba(0, 0, 0, .28); }

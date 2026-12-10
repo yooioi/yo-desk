@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yo-desk</title>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+      <symbol id="speaker" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+      <symbol id="speaker-off" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zm5 5 5 5m0-5-5 5"/></symbol>
+      <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+      <symbol id="palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-3.7 1.5 1.5 0 0 1 .8-2.8h2.7A3.5 3.5 0 0 0 21 11c0-4.4-4-8-9-8Z"/><path d="M7.5 11h.1m2.9-4h.1m4 .5h.1m3.3 3h.1"/></symbol>
+      <symbol id="exit" viewBox="0 0 24 24"><path d="M11 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h6m2-4 4-4-4-4m-5 4h13"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    </svg>
+    <div class="tray-panel" id="tray-root" role="menu" aria-label="托盘菜单" tabindex="-1">
+      <button type="button" role="menuitem" data-action="open"><svg><use href="#monitor"/></svg><span>显示主窗口</span></button>
+      <button type="button" id="input-action" role="menuitem" data-action="input"><svg><use href="#pause"/></svg><span>暂停键鼠共享</span></button>
+      <button type="button" id="audio-action" role="menuitem" data-action="audio"><svg><use href="#speaker-off"/></svg><span>静音远端音频</span></button>
+      <button type="button" id="language-trigger" role="menuitem" data-submenu="language" aria-haspopup="menu" aria-controls="language-menu" aria-expanded="false"><svg><use href="#globe"/></svg><span>语言</span><svg class="caret"><use href="#arrow"/></svg></button>
+      <button type="button" id="theme-trigger" role="menuitem" data-submenu="theme" aria-haspopup="menu" aria-controls="theme-menu" aria-expanded="false"><svg><use href="#palette"/></svg><span>主题</span><svg class="caret"><use href="#arrow"/></svg></button>
+      <div class="divider" role="separator"></div>
+      <button type="button" role="menuitem" data-action="quit"><svg><use href="#exit"/></svg><span>退出</span></button>
+    </div>
+    <div class="tray-panel submenu" id="language-menu" role="menu" aria-labelledby="language-trigger" hidden>
+      <button type="button" role="menuitem" class="submenu-back" hidden><svg><use href="#arrow"/></svg><span>返回</span></button>
+      <button type="button" role="menuitemradio" data-action="language" data-value="zh_cn" aria-checked="false"><svg class="check"><use href="#check"/></svg><span lang="zh-CN">简体中文</span></button>
+      <button type="button" role="menuitemradio" data-action="language" data-value="en" aria-checked="false"><svg class="check"><use href="#check"/></svg><span lang="en">English</span></button>
+    </div>
+    <div class="tray-panel submenu" id="theme-menu" role="menu" aria-labelledby="theme-trigger" hidden>
+      <button type="button" role="menuitem" class="submenu-back" hidden><svg><use href="#arrow"/></svg><span>返回</span></button>
+      <button type="button" role="menuitemradio" data-action="theme" data-value="system" aria-checked="false"><svg class="check"><use href="#check"/></svg><span>跟随系统</span></button>
+      <button type="button" role="menuitemradio" data-action="theme" data-value="light" aria-checked="false"><svg class="check"><use href="#check"/></svg><span>浅色模式</span></button>
+      <button type="button" role="menuitemradio" data-action="theme" data-value="dark" aria-checked="false"><svg class="check"><use href="#check"/></svg><span>深色模式</span></button>
+    </div>
+    <p id="tray-error" role="alert" hidden></p>
+    <script type="module" src="/web/tray.ts"></script>
+  </body>
+</html>

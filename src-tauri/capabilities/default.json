@@ -1,0 +1,6 @@
+{
+  "identifier": "main-window",
+  "description": "Settings window for LAN audio and input sharing",
+  "windows": ["main"],
+  "permissions": ["core:event:default"]
+}

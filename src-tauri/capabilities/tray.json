@@ -1,0 +1,6 @@
+{
+  "identifier": "tray-menu",
+  "description": "The tray popup can receive updates from the desktop process",
+  "windows": ["tray-menu"],
+  "permissions": ["core:event:allow-listen"]
+}

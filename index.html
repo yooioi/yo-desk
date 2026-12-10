@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yo-desk</title>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i></span><span>yo-desk<small>局域网工作台</small></span></div>
+      <nav aria-label="设置">
+        <button type="button" data-section="devices" class="nav-item active" aria-current="page" aria-controls="devices"><i class="nav-icon device-icon" aria-hidden="true"></i>设备与配对</button>
+        <button type="button" data-section="layout" class="nav-item" aria-controls="layout"><i class="nav-icon layout-icon" aria-hidden="true"></i>屏幕布局</button>
+        <button type="button" data-section="controls" class="nav-item" aria-controls="controls"><i class="nav-icon slider-icon" aria-hidden="true"></i>音频与键鼠</button>
+        <button type="button" data-section="transfer" class="nav-item" aria-controls="transfer"><i class="nav-icon files-icon" aria-hidden="true"></i>文件传输</button>
+        <button type="button" data-section="logs" class="nav-item" aria-controls="logs"><i class="nav-icon log-icon" aria-hidden="true"></i>日志</button>
+        <button type="button" data-section="settings" class="nav-item" aria-controls="settings"><i class="nav-icon settings-icon" aria-hidden="true"></i>设置</button>
+      </nav>
+      <div class="sidebar-footer"><span class="status-dot" id="side-dot"></span><div><strong id="machine-name">本机</strong><small id="side-ip">局域网地址</small></div></div>
+    </aside>
+    <main id="workspace">
+      <header class="page-head">
+        <div>
+          <button type="button" class="text-button" id="transfer-close-settings" hidden><span aria-hidden="true">←</span> 返回接收确认</button>
+          <h1 id="page-title" tabindex="-1">设备与配对</h1><p id="page-detail">连接同一局域网里的两台电脑。</p>
+        </div>
+        <span class="connection-pill" id="connection-pill"><i></i><span>未连接</span></span>
+      </header>
+      <div class="message" id="message" hidden>
+        <span id="message-text" role="status"></span>
+        <div class="message-actions">
+          <button type="button" id="message-logs" class="text-button">查看日志</button>
+          <button type="button" id="message-dismiss" class="text-button dismiss-button" aria-label="关闭提示" title="关闭提示">×</button>
+        </div>
+      </div>
+      <section id="transfer" class="transfer-page" aria-labelledby="page-title" hidden>
+        <div id="transfer-compose">
+          <div class="settings-actions" id="draft-current-actions" hidden>
+            <button type="button" class="text-button" id="draft-show-transfer">查看当前传输</button>
+          </div>
+          <div id="send-draft">
+            <div class="transfer-recipient"><span>发送给</span><strong id="draft-recipient"></strong></div>
+            <div class="quick-add">
+              <strong>快速添加</strong>
+              <div class="draft-add-actions" role="group" aria-label="快速添加">
+                <button class="secondary" type="button" id="add-draft-text" aria-haspopup="dialog" disabled><img src="/web/icons/quick-text.svg" width="18" height="18" alt="" draggable="false">输入文本</button>
+                <button class="secondary" type="button" id="add-draft-files" disabled><img src="/web/icons/quick-files.svg" width="18" height="18" alt="" draggable="false">选文件</button>
+                <button class="secondary" type="button" id="add-draft-folders" disabled><img src="/web/icons/quick-folders.svg" width="18" height="18" alt="" draggable="false">选文件夹</button>
+                <button class="secondary" type="button" id="add-draft-clipboard" disabled><img src="/web/icons/quick-clipboard.svg" width="18" height="18" alt="" draggable="false">粘贴剪贴板</button>
+              </div>
+              <small id="transfer-drop-instructions"></small>
+            </div>
+            <ul id="send-draft-files" aria-label="待发送" hidden>
+              <li id="draft-text-file" hidden>
+                <span class="draft-file-preview" aria-hidden="true"><img src="/web/icons/quick-text.svg" alt="" draggable="false"></span>
+                <label class="draft-text-name">
+                  <span class="sr-only">TXT 文件名</span>
+                  <input id="draft-text-name" type="text" value="text" maxlength="251" autocomplete="off" spellcheck="false" aria-describedby="draft-text-file-size">
+                  <span aria-hidden="true">.txt</span>
+                </label>
+                <button class="text-button" type="button" id="draft-edit-text" aria-haspopup="dialog">编辑</button>
+                <button class="text-button" type="button" id="draft-remove-text" aria-label="移除文字草稿">移除</button>
+                <small class="draft-file-metadata" id="draft-text-file-size"></small>
+              </li>
+            </ul>
+            <div id="draft-guidance" class="draft-guidance"><div class="transfer-art" aria-hidden="true"><i></i><b></b><em></em></div><strong id="guidance-title"></strong><small id="guidance-note"></small></div>
+            <div class="card draft-footer">
+              <div>
+                <h2 id="send-draft-summary"></h2>
+                <p id="sharing-availability" role="status"></p>
+              </div>
+              <button class="primary" type="button" id="send-draft-submit" aria-describedby="sharing-availability" disabled>发送</button>
+            </div>
+          </div>
+        </div>
+        <div id="transfer-details" hidden>
+          <div class="settings-actions" id="transfer-draft-actions" hidden>
+            <button type="button" class="text-button" id="transfer-show-draft">返回待发送列表</button>
+          </div>
+          <div id="transfer-offer" class="transfer-offer" hidden>
+            <span class="transfer-symbol device-icon" aria-hidden="true"></span>
+            <h2 id="transfer-sender" tabindex="-1"></h2>
+            <p id="transfer-offer-summary"></p>
+            <p id="transfer-offer-directory" class="transfer-path"></p>
+            <p id="transfer-offer-time" hidden></p>
+            <button type="button" class="text-button" id="transfer-open-settings">接收设置</button>
+          </div>
+          <div id="transfer-preferences" class="transfer-preferences card" hidden>
+            <h2>本次保存目录</h2>
+            <p id="offer-receive-directory-path" class="transfer-path" role="status"></p>
+            <p class="settings-hint">仅用于本次接收。</p>
+            <div class="settings-actions">
+              <button class="text-button" type="button" id="reset-transfer-directory" hidden>使用默认目录</button>
+              <button class="secondary" type="button" id="choose-transfer-directory" disabled>更改目录…</button>
+            </div>
+          </div>
+          <p id="transfer-destination" class="transfer-path" hidden></p>
+          <ul id="transfer-files" aria-label="传输列表"></ul>
+          <div id="transfer-offer-actions" class="settings-actions" hidden>
+            <button class="secondary" id="transfer-reject" type="button">拒绝</button>
+            <button class="primary" id="transfer-accept" type="button">接收</button>
+          </div>
+          <div id="transfer-progress-panel" class="card" hidden>
+            <div class="transfer-heading">
+              <h2 id="transfer-status" role="status"></h2>
+              <span id="transfer-wait-time" hidden></span>
+              <span id="transfer-percent" aria-hidden="true" hidden></span>
+            </div>
+            <div id="transfer-progress" class="transfer-progress" role="progressbar" aria-label="文件传输进度" aria-valuemin="0" aria-valuemax="100" hidden>
+              <div id="transfer-progress-fill" class="transfer-progress-fill"></div>
+            </div>
+            <dl id="transfer-metrics" hidden>
+              <div><dt id="transfer-count-label">文件</dt><dd id="transfer-count"></dd></div>
+              <div><dt>大小</dt><dd id="transfer-size"></dd></div>
+              <div><dt>平均速度</dt><dd id="transfer-speed"></dd></div>
+            </dl>
+            <div class="settings-actions">
+              <button class="text-button" id="transfer-advanced" type="button" aria-expanded="false" aria-controls="transfer-metrics">高级</button>
+              <button class="secondary" id="transfer-cancel" type="button" hidden>取消传输</button>
+              <button class="primary" id="transfer-retry" type="button" hidden>重试传输</button>
+              <button class="secondary" id="transfer-dismiss" type="button" hidden>完成</button>
+            </div>
+          </div>
+        </div>
+        <details id="transfer-history" class="card transfer-history" hidden>
+          <summary>传输记录</summary>
+          <ul id="transfer-history-list"></ul>
+        </details>
+      </section>
+      <section class="card devices" id="devices" aria-labelledby="devices-heading">
+        <div class="section-head">
+          <div><h2 id="devices-heading">本机角色</h2><p id="current-mode">选择本机负责的任务。</p></div>
+          <div class="segmented" aria-label="本机角色">
+            <button type="button" id="role-host" data-role="host" aria-pressed="false">主机</button>
+            <button type="button" id="role-peer" data-role="peer" aria-pressed="false">副机</button>
+          </div>
+        </div>
+        <div id="choose-role" class="role-options">
+          <button type="button" data-role="host"><strong>在这台电脑上听和控制</strong><span>连接耳机、键盘与鼠标</span></button>
+          <button type="button" data-role="peer"><strong>共享这台电脑的声音</strong><span>接收来自主机的键鼠操作</span></button>
+        </div>
+        <div id="host-setup" class="setup" hidden>
+          <form id="connect-form" class="connect-row">
+            <label class="sr-only" for="peer-ip">副机 IPv4 地址</label>
+            <input id="peer-ip" type="text" placeholder="副机 IPv4 地址" autocomplete="off" spellcheck="false" required>
+            <button class="primary" type="submit">连接副机</button>
+            <button class="secondary" type="button" id="scan">查找设备</button>
+          </form>
+          <div id="discovered" class="discovered"></div>
+        </div>
+        <div id="peer-setup" class="setup connect-row" hidden>
+          <span id="listen-address" class="listen-address">正在读取本机地址</span>
+          <button class="primary" type="button" id="allow-pairing">开启配对</button>
+        </div>
+        <div class="paired-row" id="paired-row" hidden>
+          <div class="paired-detail"><span class="status-dot"></span><span id="paired-role" class="device-role"></span><span><strong id="paired-name"></strong><small id="paired-address"></small></span><span id="paired-status" class="peer-status" hidden></span></div>
+          <button type="button" id="reconnect" class="secondary" hidden>重新连接</button>
+          <button type="button" id="disconnect" class="secondary" hidden>断开连接</button>
+          <button type="button" id="rename-peer" class="secondary">备注</button>
+          <button type="button" id="forget" class="text-button destructive">解除配对</button>
+        </div>
+      </section>
+      <div id="quick-settings" class="quick-settings overview">
+        <section class="card layouts" id="layout" aria-labelledby="layout-heading">
+          <div class="section-head">
+            <div><h2 id="layout-heading">屏幕布局</h2><p>拖动副机整组屏幕，贴靠边缘设置穿屏。</p></div>
+            <button type="button" id="reset-layout" class="text-button">重置</button>
+          </div>
+          <div class="canvas" id="layout-canvas" aria-label="两台电脑的显示器布局">
+            <div class="canvas-empty" id="empty-layout">正在读取显示器</div>
+            <div class="screen-group" id="local-screens"></div>
+            <div class="screen-group remote" id="remote-screens" tabindex="0" role="group" aria-label="副机显示器，可拖动或用方向键移动，可用右键或 Shift + F10 编辑备注"></div>
+          </div>
+          <div class="layout-footer"><div class="legend"><span><i></i>主机</span><span><i></i>副机</span></div><span id="layout-note">配对后可编排副机</span></div>
+        </section>
+        <div class="controls" id="controls">
+          <section class="card sound" aria-labelledby="audio-heading">
+            <div class="section-head"><div><h2 id="audio-heading">远端音频</h2><p id="audio-state">等待副机连接</p></div><label class="switch"><input type="checkbox" id="sound-enabled" aria-label="播放远端音频"><span></span></label></div>
+            <div class="volume-row"><label for="volume">音量</label><input type="range" id="volume" min="0" max="100" value="100"><output id="volume-value" for="volume">100%</output></div>
+            <label class="output-label" for="output">播放设备</label><select id="output"><option value="">Windows 默认设备</option></select>
+          </section>
+          <section class="card keys" aria-labelledby="input-heading">
+            <div class="section-head"><div><h2 id="input-heading">键鼠共享</h2><p id="focus">焦点在主机</p></div><label class="switch"><input type="checkbox" id="input-enabled" aria-label="启用键鼠共享"><span></span></label></div>
+            <div class="shortcut"><span>切换电脑</span><div><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd id="switch-key">F11</kbd></div></div>
+            <div class="shortcut"><span>回到主机</span><div><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd id="home-key">F12</kbd></div></div>
+          </section>
+        </div>
+      </div>
+      <footer id="device-help" class="device-help">
+        <button id="open-troubleshooting" class="secondary" type="button" aria-controls="troubleshooting">故障排除</button>
+        <p>请确保目标连接到同一个Wi-Fi网络。</p>
+      </footer>
+      <section id="troubleshooting" class="preferences troubleshooting" aria-labelledby="page-title" hidden>
+        <div><button id="troubleshooting-back" class="secondary" type="button">返回设备与配对</button></div>
+        <section class="card">
+          <h2>互换主副机后才能连接</h2>
+          <p>在连不上的副机上按 Win + R，输入 wf.msc，打开 Windows 防火墙的「入站规则」。核对当前网络类型和正在运行的 yo-desk.exe 完整路径。如果该程序有冲突的阻止规则，请先处理该规则，再允许它在可信的局域网上通信。显式阻止优先于放行。</p>
+          <p>在「设置 → 网络」查看正在使用的端口。默认是 TCP 24860（配对与控制）、TCP 24861（音频）和 UDP 24862（设备发现）。</p>
+        </section>
+        <section class="card">
+          <h2>主机找不到副机</h2>
+          <p>确认两端都在运行 yo-desk，且目标电脑选了「副机」。在主机上手动输入副机显示的 IPv4 地址。如果手动连接可用，请检查设备发现端口是否被防火墙拦截，以及两端是否选中了实际连接局域网的网卡。</p>
+        </section>
+        <section class="card">
+          <h2>手动连接也超时</h2>
+          <p>确认两台电脑在同一个可互访的局域网。访客 Wi-Fi 或路由器的客户端隔离可能阻止两台电脑通信。检查副机是否正在监听、两端端口是否一致，并允许副机的配对与控制端口通过防火墙。连接恢复后，在副机点击「开启配对」，并在两台电脑上确认配对码。</p>
+        </section>
+        <section class="card">
+          <h2>副机的管理员窗口无法操作</h2>
+          <p>管理员 PowerShell 等窗口在前台时，Windows 可能阻止普通权限的 yo-desk 转发键鼠。先在副机切回普通窗口，再从主机穿屏。</p>
+          <p>请在副机打开「设置 → 系统 → 管理员窗口控制」，在副机本地完成 Windows 授权，并核对配对主机的设备指纹。助手连接后，再从主机穿屏。</p>
+          <p>锁屏和 UAC 安全桌面需在副机本地操作。如果普通窗口也失去响应，请用「回到主机」快捷键，并记录发生时间和两端日志。</p>
+        </section>
+      </section>
+      <section id="layout-detail" class="card page-detail-card" aria-labelledby="layout-help" hidden>
+        <h2 id="layout-help">穿屏使用说明</h2>
+        <details open><summary>怎样摆放显示器？</summary><p>在主机上将副机整组屏幕拖到实际摆放的一侧，靠近边缘时会自动吸附。也可以选中副机屏幕，用方向键调整，按住 Shift 可按像素微调。右键单击副机屏幕可以编辑设备备注。</p></details>
+        <details><summary>两块屏幕分辨率不一样怎么办？</summary><p>贴靠后，从相接的外边向外移动即可穿屏。两块屏幕边长不同，光标会按相对位置落到对侧。多屏布局中，同一台电脑的相邻屏幕继续按系统设置移动。</p></details>
+        <details><summary>鼠标移到边缘为什么没切换？</summary><p>先确认两台电脑已连接、键鼠共享已开启，再检查两组屏幕是否贴靠。也可以用「音频与键鼠」页面显示的快捷键切换。</p></details>
+      </section>
+      <section id="controls-detail" class="card page-detail-card" aria-labelledby="shortcut-settings-heading" hidden>
+        <div class="section-head"><div><h2 id="shortcut-settings-heading">自定义快捷键</h2><p>在主机上按 Ctrl + Alt + 所选功能键，设置保存后立即生效。</p></div></div>
+        <form id="shortcuts-form" class="settings-form">
+          <div class="select-field"><label for="switch-select">切换电脑</label><select id="switch-select"></select></div>
+          <div class="select-field"><label for="home-select">回到主机</label><select id="home-select"></select></div>
+          <div class="settings-actions"><button class="secondary" type="button" id="reset-shortcuts">恢复默认</button><button class="primary" type="submit" id="save-shortcuts">保存快捷键</button></div>
+        </form>
+        <p id="shortcut-hint" class="settings-hint"></p>
+        <details><summary>耳机或扬声器应该怎么选？</summary><p>在主机选择实际佩戴的耳机作为远端声音的播放设备。想让它跟随系统切换时，选择「Windows 默认设备」。副机共享系统默认播放设备的声音。</p></details>
+      </section>
+      <section class="card logs" id="log-settings" aria-labelledby="log-settings-heading" hidden>
+        <h2 id="log-settings-heading">日志设置</h2>
+        <form id="logging-form" class="settings-form logging-form">
+          <div class="select-field"><label for="log-level">记录级别</label><select id="log-level" data-menu-width="160"><option value="debug">调试（Debug）</option><option value="info">信息（Info）</option><option value="warn">警告（Warn）</option><option value="error">错误（Error）</option></select></div>
+          <div class="directory-field">
+            <label for="log-directory">保存目录</label>
+            <div class="directory-row">
+              <input type="text" id="log-directory" aria-describedby="log-default-directory" spellcheck="false" placeholder="留空使用默认目录">
+              <button class="secondary" type="button" id="choose-log-directory">选择目录</button>
+            </div>
+          </div>
+          <p class="settings-hint">新的记录会按所选级别及更高严重程度保存。</p>
+          <p id="log-default-directory" class="settings-hint"></p>
+          <p id="log-effective-directory" class="settings-hint"></p>
+          <p id="log-storage-warning" class="settings-hint storage-warning" role="status" hidden></p>
+          <div class="settings-actions">
+            <button class="secondary" type="button" id="open-log-directory">打开日志目录</button>
+            <button class="secondary" type="button" id="reset-log-directory">使用默认目录</button>
+            <button class="primary" type="submit">保存日志设置</button>
+          </div>
+        </form>
+      </section>
+      <section class="card logs" id="logs" aria-labelledby="logs-heading" hidden>
+        <div class="section-head"><div><h2 id="logs-heading">运行记录</h2><p>当前日志目录中最近 200 条记录。</p></div></div>
+        <p id="logs-empty" class="log-empty">暂无运行记录。</p>
+        <div id="log-viewport" class="log-viewport" role="region" aria-label="运行记录" tabindex="0">
+          <ol id="log-list" class="log-list" aria-label="最新记录在前"></ol>
+        </div>
+      </section>
+      <div id="settings" class="preferences" hidden>
+        <section class="card preference-card" aria-labelledby="appearance-heading">
+          <h2 id="appearance-heading">外观</h2>
+          <div class="preference-row language-row">
+            <span id="language-label">语言</span>
+            <div id="pref-language" class="language-segments" role="group" aria-labelledby="language-label">
+              <button type="button" data-language="zh_cn" lang="zh-CN" aria-pressed="true">中文</button>
+              <button type="button" data-language="en" lang="en" aria-pressed="false">English</button>
+            </div>
+          </div>
+          <div class="preference-row">
+            <label id="theme-label" for="pref-theme">主题配色</label>
+            <select id="pref-theme" data-select-variant="compact" data-menu-width="188"><option value="system">跟随系统</option><option value="light">浅色模式</option><option value="dark">深色模式</option></select>
+          </div>
+          <div class="preference-row select-field">
+            <div><label for="pref-font">字体</label><p id="pref-font-hint" hidden></p></div>
+            <select id="pref-font" data-select-variant="compact" data-menu-width="250" aria-describedby="pref-font-hint">
+              <option value="">默认字体</option>
+            </select>
+          </div>
+          <div class="preference-row">
+            <label id="zoom-label" for="pref-zoom">界面缩放</label>
+            <select id="pref-zoom" data-select-variant="compact" data-menu-width="120" data-selection-mark="none"><option value="80">80%</option><option value="90">90%</option><option value="100" selected>100%</option><option value="110">110%</option><option value="125">125%</option><option value="150">150%</option></select>
+          </div>
+        </section>
+        <section class="card preference-card" aria-labelledby="startup-heading">
+          <h2 id="startup-heading">启动</h2>
+          <div class="preference-row">
+            <div><span id="pref-startup-label">开机自启动</span><p id="pref-startup-hint">登录 Windows 后自动启动。移动程序后，请关闭再开启此项。</p></div>
+            <label class="switch"><input type="checkbox" id="pref-startup" aria-labelledby="pref-startup-label" aria-describedby="pref-startup-hint" disabled><span></span></label>
+          </div>
+          <div class="preference-row">
+            <div><span id="pref-silent-label">静默启动</span><p id="pref-silent-hint">启动后仅显示托盘图标。点击托盘图标可打开主窗口。</p></div>
+            <label class="switch"><input type="checkbox" id="pref-silent" aria-labelledby="pref-silent-label" aria-describedby="pref-silent-hint"><span></span></label>
+          </div>
+        </section>
+        <section class="card preference-card" aria-labelledby="clipboard-heading">
+          <h2 id="clipboard-heading">剪贴板</h2>
+          <div class="preference-row">
+            <div><span id="pref-clipboard-label">共享文字剪贴板</span><p id="clipboard-hint">在两台电脑上都开启后，自动同步新复制的文字。</p><p id="clipboard-status" role="status" hidden></p></div>
+            <label class="switch"><input type="checkbox" id="pref-clipboard" aria-labelledby="pref-clipboard-label" aria-describedby="clipboard-hint clipboard-status"><span></span></label>
+          </div>
+        </section>
+        <section class="card preference-card" aria-labelledby="send-settings-heading">
+          <h2 id="send-settings-heading">文件发送</h2>
+          <div class="preference-row">
+            <div><label id="timeout-setting-label" for="pref-file-offer-timeout">发送请求超时</label><p id="file-offer-timeout-hint">等待对方确认接收的时长。更改后从下一次发送生效。</p></div>
+            <select id="pref-file-offer-timeout" data-select-variant="compact" data-menu-width="160" aria-describedby="file-offer-timeout-hint">
+              <option value="60" selected>1 分钟</option>
+              <option value="120">2 分钟</option>
+              <option value="300">5 分钟</option>
+              <option value="600">10 分钟</option>
+              <option value="1800">30 分钟</option>
+            </select>
+          </div>
+          <div class="preference-row">
+            <div><span id="pref-keep-draft-label">发送后保留待发送列表</span><p id="keep-draft-hint">传输成功后仍保留文字、文件和编辑后的名称。传输失败时始终保留。</p></div>
+            <label class="switch"><input type="checkbox" id="pref-keep-draft" aria-labelledby="pref-keep-draft-label" aria-describedby="keep-draft-hint"><span></span></label>
+          </div>
+        </section>
+        <section class="card preference-card" aria-labelledby="receive-settings-heading">
+          <h2 id="receive-settings-heading">文件接收</h2>
+          <div class="preference-row">
+            <div><span id="pref-auto-save-label">自动保存</span><p id="auto-save-hint">自动将已配对设备发来的文件和文件夹保存到下方目录。关闭时，每次接收都需要确认。</p></div>
+            <label class="switch"><input type="checkbox" id="pref-auto-save" aria-labelledby="pref-auto-save-label" aria-describedby="auto-save-hint"><span></span></label>
+          </div>
+          <div class="receive-directory-row">
+            <div><strong>接收文件保存目录</strong><p id="receive-directory-path" class="transfer-path" role="status"></p></div>
+            <div class="settings-actions">
+              <button class="secondary" type="button" data-receive-directory="choose" disabled>更改目录…</button>
+              <button class="text-button" type="button" data-receive-directory="reset" hidden>恢复默认</button>
+            </div>
+          </div>
+        </section>
+        <section class="card preference-card" aria-labelledby="input-helper-heading">
+          <h2 id="input-helper-heading">系统</h2>
+          <div class="preference-row">
+            <div><span id="pref-admin-label">管理员窗口控制</span><p id="pref-admin-hint">由键鼠助手处理管理员窗口，主窗口仍支持拖入文件。</p></div>
+            <label class="switch"><input type="checkbox" id="pref-admin" aria-labelledby="pref-admin-label" aria-describedby="pref-admin-hint" disabled><span></span></label>
+          </div>
+          <p id="input-helper-status" role="status" hidden></p>
+          <div class="settings-actions" id="restart-standard-actions" hidden>
+            <button class="text-button" type="button" id="restart-standard" aria-describedby="input-helper-status">以普通权限重启</button>
+          </div>
+          <div class="settings-actions" id="input-helper-actions" hidden>
+            <button class="text-button" type="button" id="input-helper-remove" aria-describedby="input-helper-status" hidden>撤销授权</button>
+          </div>
+          <div class="preference-row"><span>本机设备指纹</span><button id="show-local-fingerprint" class="secondary" type="button" aria-haspopup="dialog" disabled>显示</button></div>
+        </section>
+        <section id="network-settings" class="card preference-card" aria-labelledby="network-heading">
+          <h2 id="network-heading" tabindex="-1">网络</h2>
+          <dl class="network-facts">
+            <div class="preference-row"><dt>本机名称</dt><dd id="network-name">—</dd></div>
+            <div class="preference-row"><dt>本机 IPv4 地址</dt><dd id="network-address">—</dd></div>
+            <div class="preference-row"><dt>副机监听状态</dt><dd id="network-listening">—</dd></div>
+          </dl>
+          <div id="listener-actions" class="network-actions" hidden>
+            <button id="start-listener" class="secondary" type="button">重启监听</button>
+            <button id="stop-listener" class="secondary" type="button">停止监听</button>
+          </div>
+          <form id="network-form" class="network-form">
+            <div class="preference-row network-adapter">
+              <div>
+                <label for="interface-ip">本机网卡</label>
+                <p id="interface-hint">留空时自动选择网卡。手动设置时，请输入本机连接该局域网的 IPv4 地址。</p>
+              </div>
+              <input id="interface-ip" type="text" autocomplete="off" spellcheck="false" placeholder="自动选择 IPv4" aria-describedby="interface-hint">
+            </div>
+            <div class="preference-row"><label for="control-port">配对与控制端口（TCP）</label><input id="control-port" type="number" min="1" max="65535" required></div>
+            <div class="preference-row"><label for="audio-port">音频与共享端口（TCP）</label><input id="audio-port" type="number" min="1" max="65535" required></div>
+            <div class="preference-row"><label for="discovery-port">设备发现端口（UDP）</label><input id="discovery-port" type="number" min="1" max="65535" required></div>
+            <div class="preference-row"><label for="discovery-timeout">搜索设备超时（毫秒）</label><input id="discovery-timeout" type="number" min="100" max="10000" required></div>
+            <p class="settings-hint">两台电脑的端口需一致。更改端口后，请同步更新副机防火墙规则。搜索超时可独立设置。</p>
+            <div class="network-actions"><button id="reset-network" class="secondary" type="button">恢复默认</button><button class="primary" type="submit">保存网络设置</button></div>
+          </form>
+        </section>
+        <section class="card preference-card" aria-labelledby="about-heading">
+          <h2 id="about-heading">关于</h2>
+          <dl class="app-facts">
+            <div><dt>应用版本</dt><dd id="app-version">—</dd></div>
+            <div><dt>运行平台</dt><dd id="app-platform">—</dd></div>
+            <div><dt>作者</dt><dd>Yooioi</dd></div>
+            <div><dt>许可证</dt><dd>GPL-3.0-only</dd></div>
+            <div><dt>GitHub</dt><dd><button id="open-repository" class="text-button" type="button" aria-describedby="github-hint">GitHub</button><span class="settings-hint" id="github-hint">github.com/yooioi/yo-desk</span></dd></div>
+          </dl>
+          <p class="settings-hint">反馈问题时，可附上应用版本和问题发生时的运行记录。</p>
+          <p class="settings-hint" id="about-error" role="status" hidden>暂时无法读取应用信息，请重新进入设置页重试。</p>
+        </section>
+      </div>
+    </main>
+    <div id="sharing-drag-feedback" role="status" hidden><div class="transfer-art" aria-hidden="true"><i></i><b></b><em></em></div><strong id="sharing-drag-title"></strong><small>支持拖入文件和文件夹</small></div>
+    <div id="screen-menu" class="context-menu" role="menu" aria-label="副机操作" hidden>
+      <button id="screen-rename" type="button" role="menuitem">编辑设备备注</button>
+    </div>
+    <dialog id="local-fingerprint-dialog" aria-labelledby="local-fingerprint-title">
+      <form method="dialog">
+        <h2 id="local-fingerprint-title">本机设备指纹</h2>
+        <p><code id="local-input-fingerprint" class="fingerprint"></code></p>
+        <div class="dialog-actions"><button class="secondary" type="submit" autofocus>关闭</button></div>
+      </form>
+    </dialog>
+    <dialog id="draft-text-dialog" aria-labelledby="draft-text-title">
+      <form class="transfer-editor" id="draft-text-form" method="dialog">
+        <h2 id="draft-text-title">添加文本</h2>
+        <textarea id="draft-text" rows="7" aria-labelledby="draft-text-title" placeholder="输入要发送的文字…" aria-describedby="draft-text-note draft-text-size draft-text-error" spellcheck="false" autofocus></textarea>
+        <div class="transfer-editor-note">
+          <span id="draft-text-note">发送时生成 TXT 文件。</span>
+          <span id="draft-text-size"></span>
+        </div>
+        <p class="transfer-editor-error" id="draft-text-error" role="status" hidden>正文最多 256 KiB。</p>
+        <div class="dialog-actions">
+          <button class="secondary" type="button" id="draft-text-cancel">取消</button>
+          <button class="primary" type="submit" id="draft-text-save" disabled>保存草稿</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="alias-dialog" aria-labelledby="alias-heading">
+      <form id="alias-form">
+        <h2 id="alias-heading">编辑设备备注</h2>
+        <p id="alias-original"></p>
+        <label class="alias-field">备注名称<input type="text" id="alias-name" maxlength="32" placeholder="留空显示设备原名" autocomplete="off" autofocus></label>
+        <div class="dialog-actions"><button class="secondary" id="alias-cancel" type="button">取消</button><button class="primary" type="submit">保存备注</button></div>
+      </form>
+    </dialog>
+    <dialog id="interrupt-dialog" aria-labelledby="interrupt-title" aria-describedby="interrupt-detail">
+      <form method="dialog">
+        <h2 id="interrupt-title"></h2>
+        <p id="interrupt-detail"></p>
+        <div class="dialog-actions"><button class="secondary" type="submit" value="cancel" autofocus>取消</button><button class="primary" id="interrupt-accept" type="submit" value="accept">继续</button></div>
+      </form>
+    </dialog>
+    <dialog id="pair-dialog">
+      <form method="dialog" id="pair-form">
+        <h2>核对配对码</h2>
+        <p>确认 <strong id="pair-name"></strong> 上显示的配对码一致，再在两端确认。</p>
+        <div id="pair-code" class="pair-code"></div>
+        <details><summary>对方设备指纹</summary><p id="pair-fingerprint" class="fingerprint"></p></details>
+        <div class="dialog-actions"><button class="secondary" type="button" id="pair-reject">取消</button><button class="primary" type="submit" id="pair-accept">确认一致</button></div>
+      </form>
+    </dialog>
+    <script type="module" src="/web/main.ts"></script>
+  </body>
+</html>

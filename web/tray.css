@@ -1,0 +1,86 @@
+:root {
+  font: 13px "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  color-scheme: light;
+  /* Match the logical dimensions used by the desktop popup placement. */
+  --pad: 10px;
+  --gap: 4px;
+  --main-width: 192px;
+  --sub-width: 150px;
+  --surface: #fff;
+  --text: #202027;
+  --border: #d9d9dd;
+  --hairline: #e2e2e6;
+  --hover: #efeff4;
+  --quiet: #777781;
+  --focus: #5948c1;
+  --shadow: 0 3px 8px #10101a33;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #242531;
+  --text: #f1f0fa;
+  --border: #454653;
+  --hairline: #41424e;
+  --hover: #363747;
+  --quiet: #a1a2ae;
+  --focus: #baaeff;
+  --shadow: 0 3px 8px #0008;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { background: transparent; margin: 0; height: 100%; overflow: hidden; }
+body { user-select: none; color: var(--text); }
+[hidden] { display: none !important; }
+.symbols { position: absolute; width: 0; height: 0; }
+
+.tray-panel {
+  position: absolute;
+  top: var(--pad);
+  left: var(--pad);
+  width: min(var(--main-width), calc(100vw - 2 * var(--pad)));
+  max-height: calc(100vh - 2 * var(--pad));
+  overflow-y: auto;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.tray-panel:focus { outline: none; }
+.tray-panel button {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 12px;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  width: 100%;
+  height: 34px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.tray-panel button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tray-panel button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.tray-panel button .caret { width: 12px; height: 12px; }
+.tray-panel button:hover:enabled, .tray-panel button[aria-expanded="true"] { background: var(--hover); }
+.tray-panel button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; background: var(--hover); }
+.tray-panel button:disabled { color: var(--quiet); }
+.tray-panel .check { visibility: hidden; color: var(--focus); }
+.tray-panel [aria-checked="true"] .check { visibility: visible; }
+.divider { border-top: 1px solid var(--hairline); margin: 5px 0; }
+
+.submenu { left: calc(var(--pad) + var(--main-width) + var(--gap)); width: var(--sub-width); }
+.submenu button { grid-template-columns: 18px minmax(0, 1fr); }
+[data-side="left"] #tray-root { left: auto; right: var(--pad); }
+[data-side="left"] .submenu { left: var(--pad); }
+[data-side="left"] .caret { transform: scaleX(-1); }
+[data-side="overlay"] .submenu { inset: var(--pad) auto auto var(--pad); width: min(var(--main-width), calc(100vw - 2 * var(--pad))); }
+#tray-root.covered { visibility: hidden; }
+.submenu-back svg { transform: scaleX(-1); }
+#tray-error { position: absolute; left: var(--pad); right: var(--pad); bottom: var(--pad); margin: 0; padding: 7px 9px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); pointer-events: none; }
