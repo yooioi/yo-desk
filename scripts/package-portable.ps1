@@ -34,7 +34,32 @@ try {
     $zip = Join-Path $output 'yo-desk-win-x64.zip'
     # Explicit public allowlist: Git ignore rules do not apply to Compress-Archive.
     $publicFiles = @($exe, (Join-Path $project 'README.md'), (Join-Path $project 'README.zh-CN.md'), (Join-Path $project 'LICENSE'))
+    $screenshotEntries = @(
+        'docs/screenshots/overview-en.webp'
+        'docs/screenshots/overview-zh-cn.webp'
+        'docs/screenshots/file-transfer-en.webp'
+        'docs/screenshots/file-transfer-zh-cn.webp'
+        'docs/screenshots/settings-en.webp'
+        'docs/screenshots/settings-zh-cn.webp'
+        'docs/screenshots/dark-mode-en.webp'
+        'docs/screenshots/dark-mode-zh-cn.webp'
+    )
+    foreach ($entry in $screenshotEntries) {
+        $null = Get-Item -LiteralPath (Join-Path $project $entry) -ErrorAction Stop
+    }
     Compress-Archive -LiteralPath $publicFiles -DestinationPath $zip -Force
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $archive = [IO.Compression.ZipFile]::Open($zip, [IO.Compression.ZipArchiveMode]::Update)
+    try {
+        foreach ($entry in $screenshotEntries) {
+            $null = [IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+                $archive, (Join-Path $project $entry), $entry, [IO.Compression.CompressionLevel]::NoCompression
+            )
+        }
+    }
+    finally {
+        $archive.Dispose()
+    }
     Write-Output "$zip ($(Get-Sha256 $zip))"
 }
 finally {

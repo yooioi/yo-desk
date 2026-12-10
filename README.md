@@ -8,8 +8,29 @@ Hear audio from two computers through one headset and control both with one keyb
 
 The current desktop backend targets **Windows 10 and Windows 11 (x64)**, with one host and one secondary PC per pairing. macOS and Linux backends are planned and are not included in this version.
 
+## Interface preview
+
+*Screenshots show the yo-desk interface with sample devices and files.*
+
+### Devices & Pairing
+
+![Devices & Pairing showing a paired laptop, three displays across two PCs, and remote audio controls](docs/screenshots/overview-en.webp)
+
+### File transfer
+
+![File transfer page with a PDF and a folder ready to send](docs/screenshots/file-transfer-en.webp)
+
+### Settings
+
+![Settings page with appearance, startup, and text clipboard options](docs/screenshots/settings-en.webp)
+
+### Dark mode
+
+![Devices & Pairing in dark mode](docs/screenshots/dark-mode-en.webp)
+
 ## Contents
 
+- [Interface preview](#interface-preview)
 - [Features](#features)
 - [Technology](#technology)
 - [Requirements](#requirements)
@@ -252,6 +273,7 @@ yo-desk.exe
 README.md
 README.zh-CN.md
 LICENSE
+docs/screenshots/
 ```
 
 Extract and run the same build on both PCs. There is no server to deploy. WebView2 must already be installed on each PC; it is not included in the ZIP. To update, quit the existing application through the tray before replacing its executable. Existing settings remain in the user's application data directory.

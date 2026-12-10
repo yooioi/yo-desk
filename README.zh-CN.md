@@ -8,8 +8,29 @@
 
 当前桌面后端面向 **Windows 10、Windows 11（x64）**，每组配对包含一台主机和一台副机。macOS 和 Linux 后端属于后续计划，当前版本尚未提供。
 
+## 界面预览
+
+*截图使用演示设备和文件。*
+
+### 设备与配对
+
+![设备与配对页面，显示已配对的笔记本、三块显示器和远端音频控制](docs/screenshots/overview-zh-cn.webp)
+
+### 文件传输
+
+![文件传输页面中等待发送的 PDF 和文件夹](docs/screenshots/file-transfer-zh-cn.webp)
+
+### 设置
+
+![设置页面中的外观、启动和文字剪贴板选项](docs/screenshots/settings-zh-cn.webp)
+
+### 深色模式
+
+![深色模式下的设备与配对页面](docs/screenshots/dark-mode-zh-cn.webp)
+
 ## 目录
 
+- [界面预览](#界面预览)
 - [功能](#功能)
 - [技术栈](#技术栈)
 - [环境要求](#环境要求)
@@ -252,6 +273,7 @@ yo-desk.exe
 README.md
 README.zh-CN.md
 LICENSE
+docs/screenshots/
 ```
 
 在两台电脑上解压并运行同一版本，无需部署服务端。两端需自行安装 WebView2，ZIP 不包含该运行环境。更新前请从托盘退出旧程序，再替换 EXE；已有设置保留在当前用户的应用数据目录。
